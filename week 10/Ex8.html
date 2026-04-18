@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Join Methods</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%,  rgb(213, 127, 213) 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 30px; }
+        .demo-box {
+            background: #f8f9fa;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .output {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 16px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 10px;
+        }
+        code {
+            background: #f1f1f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Array Join Methods Demo</h1>
+        
+        <div class="demo-box">
+            <h3>Sample Array:</h3>
+            <pre><code>myColor = ["Red", "Green", "White", "Black"];</code></pre>
+        </div>
+
+        <div class="demo-box">
+            <h3>1. Using <code>myColor.toString()</code></h3>
+            <p>Converts array to string with comma separators:</p>
+            <button onclick="showToString()">Run toString()</button>
+            <div id="output1" class="output" style="display:none;"></div>
+        </div>
+
+        <div class="demo-box">
+            <h3>2. Using <code>myColor.join()</code></h3>
+            <p>Default comma separator (same as toString):</p>
+            <button onclick="showJoin()">Run join()</button>
+            <div id="output2" class="output" style="display:none;"></div>
+        </div>
+
+        <div class="demo-box">
+            <h3>3. Using <code>myColor.join('+')</code></h3>
+            <p>Custom separator with '+':</p>
+            <button onclick="showJoinPlus()">Run join('+')</button>
+            <div id="output3" class="output" style="display:none;"></div>
+        </div>
+
+        <div class="demo-box">
+            <h3>Complete Program:</h3>
+            <button onclick="runAll()">Run All Methods</button>
+            <div id="outputAll" class="output" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const myColor = ["Red", "Green", "White", "Black"];
+
+        function showToString() {
+            const result = myColor.toString();
+            document.getElementById('output1').textContent = `"${result}"`;
+            document.getElementById('output1').style.display = 'block';
+        }
+
+        function showJoin() {
+            const result = myColor.join();
+            document.getElementById('output2').textContent = `"${result}"`;
+            document.getElementById('output2').style.display = 'block';
+        }
+
+        function showJoinPlus() {
+            const result = myColor.join('+');
+            document.getElementById('output3').textContent = `"${result}"`;
+            document.getElementById('output3').style.display = 'block';
+        }
+
+        function runAll() {
+            const output = document.getElementById('outputAll');
+            output.innerHTML = `
+                <strong>myColor.toString():</strong> "${myColor.toString()}"<br><br>
+                <strong>myColor.join():</strong> "${myColor.join()}"<br><br>
+                <strong>myColor.join('+'):</strong> "${myColor.join('+')}"
+            `;
+            output.style.display = 'block';
+        }
+    </script>
+</body>
+</html> 
